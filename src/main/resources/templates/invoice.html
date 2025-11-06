@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .title { font-size: 22px; font-weight: bold; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<div class="title">Invoice #{{invoiceNumber}}</div>
+
+<p><b>Description:</b> {{description}}</p>
+<p><b>Amount:</b> Rp {{amount}}</p>
+<p><b>Owner:</b> {{owner}}</p>
+
+</body>
+</html>

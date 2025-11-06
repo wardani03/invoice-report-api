@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      color: #333;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .company-info {
+      text-align: right;
+    }
+
+    .title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .invoice-info {
+      margin-bottom: 25px;
+    }
+
+    .invoice-info p {
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th {
+      background: #f4f4f4;
+      padding: 10px;
+      border-bottom: 2px solid #ddd;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .summary {
+      margin-top: 30px;
+      float: right;
+      width: 40%;
+    }
+
+    .summary table {
+      width: 100%;
+    }
+
+    .summary td {
+      padding: 6px;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      border-top: 2px solid #000;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 30px;
+      font-size: 12px;
+      width: 100%;
+      text-align: center;
+      color: #777;
+    }
+
+    .logo {
+      width: 120px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <img src="{{logoUrl}}" class="logo">
+
+  <div class="company-info">
+    <b>{{companyName}}</b><br>
+    {{companyAddress}}<br>
+    {{companyPhone}}
+  </div>
+</div>
+
+<div class="title">INVOICE</div>
+
+<div class="invoice-info">
+  <p><b>Invoice Number:</b> {{invoiceNumber}}</p>
+  <p><b>Date:</b> {{invoiceDate}}</p>
+  <p><b>Client:</b> {{owner}}</p>
+</div>
+
+<table>
+  <tr>
+    <th>Description</th>
+    <th>Qty</th>
+    <th>Price (Rp)</th>
+    <th>Total</th>
+  </tr>
+
+  {{items}}
+</table>
+
+<div class="summary">
+  <table>
+    <tr>
+      <td>Subtotal</td>
+      <td>Rp {{subtotal}}</td>
+    </tr>
+    <tr>
+      <td>Tax (11%)</td>
+      <td>Rp {{tax}}</td>
+    </tr>
+    <tr class="total">
+      <td>Total</td>
+      <td>Rp {{total}}</td>
+    </tr>
+  </table>
+</div>
+
+<div class="footer">
+  Invoice generated automatically by Invoice API Service
+</div>
+
+</body>
+</html>
